@@ -1,4 +1,11 @@
 spring:
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+  cloud:
+    stream:
+      bindings:
+        overdueOut-out-0:
+          destination: banking.credit.overdue.v1
   r2dbc:
     url: ${CREDIT_R2DBC_URL:r2dbc:postgresql://localhost:5432/credit_db}
     username: ${CREDIT_DB_USERNAME:banking}
@@ -10,6 +17,9 @@ credit:
     default-page: ${CREDIT_DEFAULT_PAGE:0}
     default-size: ${CREDIT_DEFAULT_PAGE_SIZE:20}
     max-size: ${CREDIT_MAX_PAGE_SIZE:100}
+  overdue:
+    grace-days: ${CREDIT_OVERDUE_GRACE_DAYS:30}
+  payment-term-days: ${CREDIT_PAYMENT_TERM_DAYS:30}
   services:
     customer-url: ${CUSTOMER_SERVICE_URL:http://localhost:8081}
     transaction-url: ${TRANSACTION_SERVICE_URL:http://localhost:8084}
@@ -20,3 +30,18 @@ server:
 logging:
   level:
     com.pivot.banking.credit: INFO
+
+resilience4j:
+  timelimiter:
+    configs:
+      default:
+        timeout-duration: 2s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
