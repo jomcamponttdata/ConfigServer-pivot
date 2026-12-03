@@ -1,5 +1,6 @@
 spring:
-  data:
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
     mongodb:
       uri: ${TRANSACTION_MONGODB_URI:mongodb://localhost:27017/movement_db}
   mongodb:
@@ -16,3 +17,12 @@ resilience4j:
     configs:
       default:
         timeout-duration: 2s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never

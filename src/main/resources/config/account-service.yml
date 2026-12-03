@@ -1,4 +1,13 @@
 spring:
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+  cloud:
+    stream:
+      bindings:
+        accountOpened-out-0:
+          destination: banking.account.opened.v1
+        accountPrimaryChanged-out-0:
+          destination: banking.account.primary-changed.v1
   r2dbc:
     url: ${ACCOUNT_R2DBC_URL:r2dbc:postgresql://localhost:5432/account_db}
     username: ${ACCOUNT_DB_USERNAME:banking}
@@ -35,3 +44,12 @@ resilience4j:
     configs:
       default:
         timeout-duration: 2s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
